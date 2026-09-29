@@ -14,13 +14,15 @@ public class RoleConfiguration : IEntityTypeConfiguration<IdentityRole>
             {
                 Name = SystemConstants.Roles.Administrator,
                 NormalizedName = SystemConstants.Roles.Administrator.ToUpper(),
-                Id = "b6105f01-18f5-433c-91e0-dbd80d27e7f4"
+                Id = "b6105f01-18f5-433c-91e0-dbd80d27e7f4",
+                ConcurrencyStamp = "7552780d-fc0c-4dc4-bf6e-f9688aaa52de"
             },
             new IdentityRole
             {
                 Name = SystemConstants.Roles.Customer,
                 NormalizedName = SystemConstants.Roles.Customer.ToUpper(),
-                Id = "b4365573-ff95-4015-8dd0-adf0650354a2"
+                Id = "b4365573-ff95-4015-8dd0-adf0650354a2",
+                ConcurrencyStamp = "475f0e07-2e22-44ca-ba04-5b4aac071b9b"
             }
         );
     }

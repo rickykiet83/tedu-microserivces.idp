@@ -1,8 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using TeduMicroservices.IDP.Common;
 using TeduMicroservices.IDP.Infrastructure.Entities;
 using TeduMicroservices.IDP.Persistence;
@@ -127,18 +126,14 @@ public static class ServiceExtensions
                     }
                 }
             });
-            c.AddSecurityRequirement(new OpenApiSecurityRequirement
+            c.AddSecurityRequirement(document => new OpenApiSecurityRequirement
             {
                 {
-                    new OpenApiSecurityScheme
-                    {
-                        Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
-                    },
-                    new List<string>
-                    {
+                    new OpenApiSecuritySchemeReference("Bearer", document),
+                    [
                         "tedu_microservices_api.read",
                         "tedu_microservices_api.write"
-                    }
+                    ]
                 }
             });
         });

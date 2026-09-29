@@ -37,7 +37,7 @@ namespace TeduMicroservices.IDP.Pages.ServerSideSessions
                     DisplayName = Filter,
                     SessionId = Filter,
                     SubjectId = Filter,
-                });
+                }, CancellationToken.None);
             }
         }
 
@@ -49,7 +49,7 @@ namespace TeduMicroservices.IDP.Pages.ServerSideSessions
             await _sessionManagementService.RemoveSessionsAsync(new RemoveSessionsContext
             {
                 SessionId = SessionId,
-            });
+            }, CancellationToken.None);
             return RedirectToPage("/ServerSideSessions/Index", new { Token, Filter, Prev });
         }
     }

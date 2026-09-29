@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace TeduMicroservices.IDP.Persistence.Migrations.ConfigurationDb
 {
     [DbContext(typeof(ConfigurationDbContext))]
-    [Migration("20241105000821_Initial_ConfigurationDb")]
+    [Migration("20260929044436_Initial_ConfigurationDb")]
     partial class Initial_ConfigurationDb
     {
         /// <inheritdoc />
@@ -20,7 +20,7 @@ namespace TeduMicroservices.IDP.Persistence.Migrations.ConfigurationDb
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.10")
+                .HasAnnotation("ProductVersion", "10.0.12")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);

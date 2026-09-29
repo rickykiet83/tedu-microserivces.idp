@@ -57,31 +57,40 @@ internal static class HostingExtensions
         host.UseSerilog((context, configuration) =>
         {
             var elasticUri = context.Configuration.GetValue<string>("ElasticConfiguration:Uri");
+            var environmentName = context.HostingEnvironment.EnvironmentName ?? "Development";
             var username = context.Configuration.GetValue<string>("ElasticConfiguration:Username");
             var password = context.Configuration.GetValue<string>("ElasticConfiguration:Password");
             var applicationName = context.HostingEnvironment.ApplicationName?.ToLower().Replace(".", "-");
 
-            if (string.IsNullOrEmpty(elasticUri))
-                throw new Exception("ElasticConfiguration Uri is not configured.");
-
-            configuration
-                .Enrich.FromLogContext()
-                .Enrich.WithMachineName()
-                .WriteTo.Debug()
-                .WriteTo.Console().ReadFrom.Configuration(context.Configuration)
-                .WriteTo.Elasticsearch(
-                    new ElasticsearchSinkOptions(new Uri(elasticUri))
-                    {
-                        IndexFormat =
-                            $"{applicationName}-logs-{context.HostingEnvironment.EnvironmentName?.ToLower().Replace(".", "-")}-{DateTime.UtcNow:yyyy-MM}",
-                        AutoRegisterTemplate = true,
-                        NumberOfShards = 2,
-                        NumberOfReplicas = 1,
-                        ModifyConnectionSettings = x => x.BasicAuthentication(username, password)
-                    })
-                .Enrich.WithProperty("Environment", context.HostingEnvironment.EnvironmentName)
-                .Enrich.WithProperty("Application", applicationName)
-                .ReadFrom.Configuration(context.Configuration);
+            if (!string.IsNullOrEmpty(elasticUri))
+            {
+                configuration
+                    .Enrich.FromLogContext()
+                    .Enrich.WithMachineName()
+                    .WriteTo.Debug()
+                    .WriteTo.Console().ReadFrom.Configuration(context.Configuration)
+                    .WriteTo.Elasticsearch(
+                        new ElasticsearchSinkOptions(new Uri(elasticUri))
+                        {
+                            IndexFormat =
+                                $"{applicationName}-logs-{environmentName?.ToLower().Replace(".", "-")}-{DateTime.UtcNow:yyyy-MM}",
+                            AutoRegisterTemplate = true,
+                            NumberOfShards = 2,
+                            NumberOfReplicas = 1,
+                            ModifyConnectionSettings = x => x.BasicAuthentication(username, password)
+                        })
+                    .Enrich.WithProperty("Environment", environmentName)
+                    .Enrich.WithProperty("Application", applicationName)
+                    .ReadFrom.Configuration(context.Configuration);
+            }
+            else
+            {
+                configuration.Enrich.FromLogContext()
+                    .Enrich.WithMachineName()
+                    .Enrich.WithProperty("Environment", environmentName)
+                    .Enrich.WithProperty("Application", applicationName)
+                    .ReadFrom.Configuration(context.Configuration);
+            }
         });
     }
 
